@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="UI.GUI/AddMember.axaml" value="UI.GUI/UI.GUI.csproj" />
+        <entry key="UI.GUI/AddMemberWindow.axaml" value="UI.GUI/UI.GUI.csproj" />
+        <entry key="UI.GUI/App.axaml" value="UI.GUI/UI.GUI.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

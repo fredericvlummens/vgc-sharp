@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:domain="clr-namespace:Domain;assembly=Domain"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="UI.GUI.MainWindow"
+        Title="Vintage Game Center">
+    <StackPanel Margin="16">
+        <Label Content="🧩 Vintage Game Center ♟" FontSize="24" Padding="0 0 0 8" />
+        
+        <TabControl>
+            <TabItem Header="Members" FontSize="14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Name:" />
+                        <TextBox x:Name="TxtMemberName" Width="100" />
+                        <Label Content="FirstName:" />
+                        <TextBox x:Name="TxtMemberFirstName" Width="100" />
+                        <Button Content="Add member" Click="AddMemberClick" />
+                    </StackPanel>
+                    <DataGrid x:DataType="domain:Member" x:Name="GrdMembers">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding MemberNo}" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="FirstName" Binding="{Binding FirstName}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Board games" FontSize="14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Name:" />
+                        <TextBox x:Name="txtBoardGameName" Width="100" />
+                        <Label Content="Category:" />
+                        <ComboBox x:Name="CboCategory" Width="100" />
+                        <Label Content="Publisher:" />
+                        <TextBox x:Name="txtBoardGamePublisher" Width="100" />
+                        <Button Content="Add board game" Click="AddBoardGameClick" />
+                    </StackPanel>
+
+                    <DataGrid x:DataType="domain:BoardGame" x:Name="GrdBoardGames">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="#" Binding="{Binding BoardGameId}" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" />
+                            <DataGridTextColumn Header="Publisher" Binding="{Binding GamePublisher}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </StackPanel>
+</Window>

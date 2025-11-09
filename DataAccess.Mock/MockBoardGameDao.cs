@@ -43,13 +43,13 @@ public class MockBoardGameDao
         return GetBoardGames().FirstOrDefault(b => b.BoardGameId == boardGameId, null);
     }
 
+    public int GetAvailableBoardGameId()
+    {
+        return _boardGames.Max(b => b.BoardGameId) + 1;
+    }
+
     public void AddBoardGame(BoardGame boardGame)
     {
-        if (boardGame.BoardGameId == BoardGame.NoBoardGameIdSpecified)
-        {
-            boardGame.BoardGameId = _boardGames.Count + 1;
-        }
-        
         if (_boardGames.Any(b => b.BoardGameId == boardGame.BoardGameId))
         {
             throw new VgcException("Board game already exists");    

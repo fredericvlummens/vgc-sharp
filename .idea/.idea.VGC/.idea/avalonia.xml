@@ -6,6 +6,8 @@
         <entry key="UI.GUI/AddMember.axaml" value="UI.GUI/UI.GUI.csproj" />
         <entry key="UI.GUI/AddMemberWindow.axaml" value="UI.GUI/UI.GUI.csproj" />
         <entry key="UI.GUI/App.axaml" value="UI.GUI/UI.GUI.csproj" />
+        <entry key="UI.GUI/MainWindow.axaml" value="UI.GUI/UI.GUI.csproj" />
+        <entry key="UI.GUI/ReservationWindow.axaml" value="UI.GUI/UI.GUI.csproj" />
       </map>
     </option>
   </component>

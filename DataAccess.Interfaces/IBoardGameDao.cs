@@ -4,7 +4,8 @@ namespace DataAccess.Interfaces;
 
 public interface IBoardGameDao
 {
-    public IList<BoardGame> GetBoardGames();
-    public BoardGame GetBoardGame(int boardGameId);
+    IList<BoardGame> GetBoardGames();
+    BoardGame GetBoardGame(int boardGameId);
+    int GetAvailableBoardGameId();
     void AddBoardGame(BoardGame boardGame);
 }

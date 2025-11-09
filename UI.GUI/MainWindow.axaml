@@ -46,6 +46,13 @@
                             <DataGridTextColumn Header="Name" Binding="{Binding Name}" />
                             <DataGridTextColumn Header="Category" Binding="{Binding Category}" />
                             <DataGridTextColumn Header="Publisher" Binding="{Binding GamePublisher}" />
+                            <DataGridTemplateColumn Header="Reserve">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="domain:BoardGame">
+                                        <Button Content="{Binding ReservingMembers.Count, StringFormat='{}{0} reservations' }" Click="ReserveBoardGameClick" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>

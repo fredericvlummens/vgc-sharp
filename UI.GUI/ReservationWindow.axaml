@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:domain="clr-namespace:Domain;assembly=Domain"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="UI.GUI.ReservationWindow"
+        Title="ReservationWindow">
+    <StackPanel Margin="16">
+        <Label Content="Reserve game" x:Name="LblTitle" FontSize="24" Padding="0 0 0 8" />
+        
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Reserve for:" />
+            <ComboBox x:Name="CboMembers">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="domain:Member">
+                        <TextBlock Text="{Binding FullName}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Content="Confirm" Click="ReservationClick" />
+        </StackPanel>
+    </StackPanel>
+</Window>

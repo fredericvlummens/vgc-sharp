@@ -12,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApplicationFacades", "ApplicationFacades\ApplicationFacades.csproj", "{A25786BE-F772-43D5-81B7-2B3A9BA53055}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI.CLI", "UI.CLI\UI.CLI.csproj", "{0CAED354-92F5-4D0E-A609-3DBBFA73D27B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +44,9 @@ Global
 		{A25786BE-F772-43D5-81B7-2B3A9BA53055}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A25786BE-F772-43D5-81B7-2B3A9BA53055}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A25786BE-F772-43D5-81B7-2B3A9BA53055}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0CAED354-92F5-4D0E-A609-3DBBFA73D27B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CAED354-92F5-4D0E-A609-3DBBFA73D27B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0CAED354-92F5-4D0E-A609-3DBBFA73D27B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0CAED354-92F5-4D0E-A609-3DBBFA73D27B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -28,6 +28,11 @@ public class MockMemberDao
         return _members.AsReadOnly();
     }
 
+    public int GetAvailableMemberNo()
+    {
+        return _members.Max(m => m.MemberNo) + 1;
+    }
+
     public Member GetMember(int memberNo)
     {
         return _members.FirstOrDefault(m => m.MemberNo == memberNo, null);
@@ -35,11 +40,6 @@ public class MockMemberDao
 
     public void AddMember(Member member)
     {
-        if (member.MemberNo == Member.NoMemberNoSpecified)
-        {
-            member.MemberNo = _members.Count + 1;
-        }
-
         if (_members.Any(m => m.MemberNo == member.MemberNo))
         {
             throw new VgcException("Member with this number already exists");

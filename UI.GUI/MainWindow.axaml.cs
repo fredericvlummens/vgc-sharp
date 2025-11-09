@@ -45,12 +45,10 @@ public partial class MainWindow : Window
     {
         try
         {
-            Member newMember = new(TxtMemberName.Text, TxtMemberFirstName.Text);
-
-            _facade.AddMember(newMember);
-
+            Member newMember = _facade.AddMember(TxtMemberName.Text, TxtMemberFirstName.Text);
+            
             ObservableCollection<Member> members = GrdMembers.ItemsSource as ObservableCollection<Member> ??
-                                                   throw new ArgumentNullException("Invalid listsource");
+                                                   throw new InvalidOperationException("Invalid listsource");
             members.Add(newMember);
         }
         catch (VgcException ex)
@@ -66,12 +64,10 @@ public partial class MainWindow : Window
         {
             Category category = (Category) (CboCategory.SelectedItem ?? Category.NotSpecified);
             
-            BoardGame newGame = new(txtBoardGameName.Text, category, txtBoardGamePublisher.Text);
-
-            _facade.AddBoardGame(newGame);
+            BoardGame newGame = _facade.AddBoardGame(txtBoardGameName.Text, category, txtBoardGamePublisher.Text);
 
             ObservableCollection<BoardGame> games = GrdBoardGames.ItemsSource as ObservableCollection<BoardGame> ??
-                                                   throw new ArgumentNullException("Invalid listsource");
+                                                    throw new InvalidOperationException("Invalid listsource");
             games.Add(newGame);
         }
         catch (VgcException ex)
@@ -79,5 +75,16 @@ public partial class MainWindow : Window
             await MessageBoxManager.GetMessageBoxStandard("Error", ex.Message, ButtonEnum.Ok,
                 MsBox.Avalonia.Enums.Icon.Error).ShowWindowDialogAsync(this);
         }
+    }
+
+    private async void ReserveBoardGameClick(object? sender, RoutedEventArgs e)
+    {
+        Button button = (Button) sender;
+        BoardGame game = (BoardGame) button.DataContext;
+        
+        ReservationWindow win = new(_facade, game);
+        await win.ShowDialog(this);
+
+        InitBoardGames();
     }
 }

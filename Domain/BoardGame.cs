@@ -2,51 +2,36 @@ namespace Domain;
 
 public class BoardGame(int boardGameId, string name, Category category, string gamePublisher)
 {
-    public const int NoBoardGameIdSpecified = -1;
+    private readonly IList<Member> _reservingMembers = new List<Member>();
     
-    private int _boardGameId = boardGameId;
-    private string _name = name;
-    private Category _category = category;
-    private string _gamePublisher = gamePublisher;
-    
-    public BoardGame(string name, Category category, string gamePublisher)
-        : this(NoBoardGameIdSpecified, name, category, gamePublisher) {}
-    
-    public int BoardGameId
+    public int BoardGameId => boardGameId;
+    public string Name => name;
+    public Category Category => category;
+    public string GamePublisher => gamePublisher;
+
+    public void AddReservation(Member member)
     {
-        get => _boardGameId;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _boardGameId = value;
-        }
+        _reservingMembers.Add(member);
     }
-    public string Name {
-        get => _name;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _name = value;
-        }
+    
+    public IList<Member> ReservingMembers => _reservingMembers.AsReadOnly();
+
+    private bool Equals(BoardGame other)
+    {
+        return BoardGameId == other.BoardGameId;
     }
 
-    public Category Category
+    public override bool Equals(object? obj)
     {
-        get => _category;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _category = value;
-        }
+        if (obj is null) return false;
+        if (ReferenceEquals(this, obj)) return true;
+        if (obj.GetType() != GetType()) return false;
+        return Equals((BoardGame)obj);
     }
 
-    public string GamePublisher
+    public override int GetHashCode()
     {
-        get => _gamePublisher;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _gamePublisher = value;
-        }
+        return BoardGameId;
     }
+
 }

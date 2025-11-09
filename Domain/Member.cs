@@ -1,43 +1,69 @@
-﻿namespace Domain;
+﻿using Common;
 
-public class Member(int memberNo, string name, string firstName)
+namespace Domain;
+
+public class Member
 {
-    public const int NoMemberNoSpecified = -1;
+    private readonly IDictionary<DateOnly, Subscription> _subscriptions = new Dictionary<DateOnly, Subscription>();
+    private readonly IList<BoardGame> _reservedBoardGames = new List<BoardGame>();
+
+    public Member(int memberNo, string name, string firstName)
+    {
+        ArgumentNullException.ThrowIfNull(memberNo);
+        MemberNo = memberNo;
+
+        ArgumentNullException.ThrowIfNull(name);
+        Name = name;
+        
+        ArgumentNullException.ThrowIfNull(firstName);
+        FirstName = firstName;
+    }
     
-    private int _memberNo = memberNo;
-    private string _name = name;
-    private string _firstName = firstName;
+    public int MemberNo { get; }
 
-    public Member(string name, string firstName)
-        : this(NoMemberNoSpecified, name, firstName) {}
+    public string Name { get; }
 
-    public int MemberNo
+    public string FirstName { get; }
+    
+    public string FullName => $"{Name} {FirstName}";
+
+    public void Subscribe(DateOnly startDate, int months, decimal fee)
     {
-        get => _memberNo;
-        set
+        try
         {
-            ArgumentNullException.ThrowIfNull(value);
-            _memberNo = value;
+            Subscription subscription = new(this, startDate, startDate.AddMonths(months).AddDays(-1), fee);
+            _subscriptions.Add(startDate, subscription);
+        }
+        catch (ArgumentException)
+        {
+            throw new VgcException($"Subscription for {startDate} already exists");
         }
     }
+    
+    public IDictionary<DateOnly, Subscription> Subscriptions => _subscriptions.AsReadOnly();
 
-    public string Name
+    public void AddReservation(BoardGame game)
     {
-        get => _name;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _name = value;
-        }
+        _reservedBoardGames.Add(game);
+    }
+    
+    public IList<BoardGame> ReservedBoardGames => _reservedBoardGames.AsReadOnly();
+
+    private bool Equals(Member other)
+    {
+        return MemberNo == other.MemberNo;
     }
 
-    public string FirstName
+    public override bool Equals(object? obj)
     {
-        get => _firstName;
-        set
-        {
-            ArgumentNullException.ThrowIfNull(value);
-            _firstName = value;
-        }
+        if (obj is null) return false;
+        if (ReferenceEquals(this, obj)) return true;
+        return obj.GetType() == GetType() && Equals((Member)obj);
     }
+
+    public override int GetHashCode()
+    {
+        return MemberNo;
+    }
+    
 }

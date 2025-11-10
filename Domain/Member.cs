@@ -6,17 +6,19 @@ public class Member
 {
     private readonly IDictionary<DateOnly, Subscription> _subscriptions = new Dictionary<DateOnly, Subscription>();
     private readonly IList<BoardGame> _reservedBoardGames = new List<BoardGame>();
-
-    public Member(int memberNo, string name, string firstName)
+    private readonly LoginCredential? _loginCredential;
+    
+    public Member(int memberNo, string name, string firstName, LoginCredential? loginCredential = null)
     {
-        ArgumentNullException.ThrowIfNull(memberNo);
-        MemberNo = memberNo;
-
-        ArgumentNullException.ThrowIfNull(name);
-        Name = name;
+        ArgumentOutOfRangeException.ThrowIfLessThan(memberNo, 1);
         
-        ArgumentNullException.ThrowIfNull(firstName);
-        FirstName = firstName;
+        MemberNo = memberNo;
+        
+        Name = name ?? throw new ArgumentNullException(nameof(name));
+        
+        FirstName = firstName ?? throw new ArgumentNullException(nameof(firstName));
+        
+        _loginCredential = loginCredential;
     }
     
     public int MemberNo { get; }
